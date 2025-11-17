@@ -121,12 +121,51 @@
             color: #fff;
         }
         .user-name { display:flex; align-items:center; gap:6px; font-size:15px; }
-        .pill { padding:6px 18px; border-radius:16px; background:#e01734; font-weight:600; font-size:13px; }
-        .content {
-            flex:1;
-            background:#eceff1;
-            padding:28px;
-            overflow-y:auto;
+        .pill {
+            padding: 6px 18px;
+            border-radius: 16px;
+            background: #e01734;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .user-menu {
+            position: relative;
+        }
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            background: #fff;
+            color: #2b2b2b;
+            border-radius: 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            min-width: 160px;
+            padding: 10px;
+            display: none;
+            z-index: 20;
+        }
+        .dropdown-menu.show {
+            display: block;
+        }
+        .dropdown-menu button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: left;
+            color: #2f2f2f;
+            cursor: pointer;
+        }
+        .dropdown-menu button:hover {
+            background: rgba(105, 48, 188, 0.1);
         }
         .page-header {
             background: linear-gradient(120deg, #53209b, #cdb2ff);
@@ -240,7 +279,12 @@
                             <span>▾</span>
                         </div>
                     </div>
-                    <div class="pill">Super Admin</div>
+                                        <div class="user-menu">
+                        <button class="pill pill-toggle" type="button">Super Admin ?</button>
+                        <div class="dropdown-menu">
+                            <button class="logout-btn" type="button">Loguot</button>
+                        </div>
+                    </div>
                 </div>
             </header>
             <div class="content">
@@ -306,7 +350,13 @@
             </div>
         </section>
     </div>
+    <script src="user-menu.js"></script>
+    <script src="auth.js"></script>
 </body>
 </html>
+
+
+
+
 
 

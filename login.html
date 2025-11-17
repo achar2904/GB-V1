@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Prompt Boss - Login</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: radial-gradient(circle at top, #cdb2ff, #53209b);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #201335;
+        }
+        .card {
+            width: 360px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 45px rgba(10, 5, 25, 0.35);
+            text-align: center;
+        }
+        .logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #6d3bd4, #cdb2ff);
+            color: #fff;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        p {
+            margin: 6px 0 24px;
+            color: #63527d;
+            font-size: 14px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #4c3d65;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #d3c6ef;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 999px;
+            border: none;
+            background: #6c32d7;
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+        .error {
+            color: #d62839;
+            font-size: 13px;
+            margin-bottom: 12px;
+            min-height: 18px;
+        }
+        .hint {
+            font-size: 12px;
+            color: #9b8cbc;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">G-B</div>
+        <h1>เข้าสู่ระบบผู้ดูแล</h1>
+        <p>กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าถึงแดชบอร์ด</p>
+        <form id="loginForm">
+            <label for="username">User</label>
+            <input id="username" name="username" placeholder="admin" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="admin" required>
+            <div class="error" id="errorBox"></div>
+            <button type="submit">เข้าสู่ระบบ</button>
+        </form>
+        <div class="hint">* User / Password พื้นฐาน: admin / admin</div>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const errorBox = document.getElementById('errorBox');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const username = form.username.value.trim();
+            const password = form.password.value.trim();
+
+            if (username === 'admin' && password === 'admin') {
+                errorBox.textContent = '';
+                localStorage.setItem('pbAdminAuth', 'true');
+                window.location.href = 'index.html';
+            } else {
+                localStorage.removeItem('pbAdminAuth');
+                errorBox.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+            }
+        });
+    </script>
+</body>
+</html>

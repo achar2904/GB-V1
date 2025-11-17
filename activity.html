@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ความเคลื่อนไหว - พร้อมเดชบอส</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f3f3f3;
+            color: #1a1a1a;
+        }
+        .app { display: flex; min-height: 100vh; background: #fff; }
+        .sidebar {
+            width: 92px;
+            background: linear-gradient(180deg, #cdb2ff 0%, #53209b 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0 40px;
+            gap: 12px;
+        }
+        .sidebar .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+        }
+        .menu-item {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+        .menu-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .menu-item.active .menu-icon { background: rgba(255, 255, 255, 0.2); }
+        .menu-label { font-size: 13px; line-height: 1.2; }
+        .main { flex: 1; display: flex; flex-direction: column; }
+        .topbar {
+            height: 64px;
+            background: #2f343a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+        .top-left, .top-right { display: flex; align-items: center; gap: 18px; }
+        .top-left .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #6d3bd4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
+        .brand-name span:first-child { font-size: 15px; text-transform: uppercase; color: #b3b6ba; }
+        .brand-name span:last-child { font-size: 18px; font-weight: 600; }
+        .burger {
+            width: 34px;
+            height: 24px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            padding: 4px 8px;
+        }
+        .burger span { display: block; height: 2px; background: #fff; border-radius: 3px; }
+        .notification {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-right .user { display: flex; align-items: center; gap: 8px; }
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #6b6f76;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+        }
+        .user-name { display:flex; align-items:center; gap:6px; font-size:15px; }
+        .pill { padding:6px 18px; border-radius:16px; background:#e01734; font-weight:600; font-size:13px; }
+        .content {
+            flex:1;
+            background:#eceff1;
+            padding:28px;
+            overflow-y:auto;
+        }
+        .page-header {
+            background: linear-gradient(100deg, #d6c2ff, #53209b);
+            color:#fff;
+            border-radius:16px;
+            padding:28px 32px;
+            box-shadow:0 12px 30px rgba(83,32,155,0.35);
+            margin-bottom:24px;
+        }
+        .page-header h1 { margin:0 0 10px; font-size:28px; }
+        .page-header p { margin:0; max-width:640px; }
+        .card {
+            background:#fff;
+            border-radius:16px;
+            padding:24px;
+            box-shadow:0 18px 28px rgba(0,0,0,0.08);
+        }
+        .card h2 { margin-top:0; }
+        .timeline {
+            border-left: 2px solid #d8c4ff;
+            margin-left: 14px;
+            padding-left: 26px;
+        }
+        .item {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .item::before {
+            content: "";
+            width: 12px;
+            height: 12px;
+            background: #6c32d7;
+            border-radius: 50%;
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            box-shadow: 0 0 0 5px #efe6ff;
+        }
+        .item time { font-size: 12px; color: #776694; }
+        .item strong { display: block; margin: 6px 0 4px; color: #3a235f; }
+        .item p { margin: 0; color: #4f3c6c; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="logo" href="index.html">G-B</a>
+            <a class="menu-item" href="users.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">สมัคร</div>
+            </a>
+            <a class="menu-item" href="deposits.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">ฝาก</div>
+            </a>
+            <a class="menu-item" href="withdrawals.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">ถอน</div>
+            </a>
+            <a class="menu-item" href="contracts.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">สัญญา</div>
+            </a>
+            <a class="menu-item active" href="activity.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">ความเคลื่อนไหว</div>
+            </a>
+            <a class="menu-item" href="permissions.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">พนักงาน</div>
+            </a>
+            <a class="menu-item" href="settings.html">
+                <div class="menu-icon"></div>
+                <div class="menu-label">ตั้งค่า</div>
+            </a>
+        </aside>
+        <section class="main">
+            <header class="topbar">
+                <div class="top-left">
+                    <div class="brand">
+                        <div class="brand-icon">PB</div>
+                        <div class="brand-name">
+                            <span>Prompt Boss</span>
+                            <span>พร้อมเดชบอส</span>
+                        </div>
+                    </div>
+                    <div class="burger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="top-right">
+                    <div class="notification">🔔</div>
+                    <div class="user">
+                        <div class="avatar">IT</div>
+                        <div class="user-name">
+                            <span>เอมรินทร์ (IT)</span>
+                            <span>▾</span>
+                        </div>
+                    </div>
+                    <div class="pill">Super Admin</div>
+                </div>
+            </header>
+            <div class="content">
+                <section class="page-header">
+                    <h1>บันทึกความเคลื่อนไหว</h1>
+                    <p>บันทึกเหตุการณ์สำคัญบนระบบ ทั้งการเข้าใช้งาน ปรับสิทธิ์ และการทำธุรกรรม เพื่อช่วยสืบค้นย้อนหลัง.</p>
+                </section>
+                <section class="card">
+                    <h2>เหตุการณ์ล่าสุด</h2>
+                    <div class="timeline">
+                        <article class="item">
+                            <time>08:42</time>
+                            <strong>ชิตชนก ปรับวงเงินถอนสูงสุด</strong>
+                            <p>เพิ่มจาก 100,000 เป็น 150,000 บาท ให้กับผู้ใช้รหัส U10555</p>
+                        </article>
+                        <article class="item">
+                            <time>08:35</time>
+                            <strong>เอมรินทร์ (IT) ตรวจสอบรายงาน Time Attendance</strong>
+                            <p>ส่งออกไฟล์ PDF เพื่อนำเสนอที่ประชุมรอบเช้า</p>
+                        </article>
+                        <article class="item">
+                            <time>08:05</time>
+                            <strong>ระบบแจ้งเตือน: การเข้าสู่ระบบผิดพลาด 4 ครั้ง</strong>
+                            <p>บัญชี U00977 จาก IP 203.146.xx.xx ถูกบล็อก 30 นาที</p>
+                        </article>
+                        <article class="item">
+                            <time>07:50</time>
+                            <strong>ธนภัทร เพิ่มผู้ใช้ใหม่</strong>
+                            <p>สร้างบัญชี U13002 และกำหนดสิทธิ์กลุ่ม Premium</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
+
+
